@@ -1,0 +1,42 @@
+﻿<Window x:Class="VALKYRIE.Desktop.VALKYRIE.Core.View.LoginPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VALKYRIE.Desktop.VALKYRIE.Core.View"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        Background="Transparent"
+        AllowsTransparency="True"
+        ResizeMode="NoResize"
+        MouseDown="Window_MouseDown"
+        Title="LoginPage" Height="1080" Width="1920">
+    <Border CornerRadius="50"
+            Background="#424242"
+            BorderBrush="#000000"
+            BorderThickness="5">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Image Stretch="Uniform" Source="VALKYRIE.Core/Images/VALKYRIE.ExampleVault.png"/>
+            <TextBlock x:Name="Login___Register" HorizontalAlignment="Left" Margin="21,124,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Text="Login / Register" Foreground="White" FontWeight="Bold" FontSize="36" Height="47"/>
+            <Image HorizontalAlignment="Left" Height="100" Margin="21,17,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.489,0.495" Source="/VALKYRIE.Core/View/VALKYRIE.Logo.png"/>
+            <TextBlock x:Name="Username_Prompt" HorizontalAlignment="Left" Margin="21,200,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" FontSize="15"><Run Text="Enter your username here"/><Run Language="en-gb" Text=":"/></TextBlock>
+            <Border BorderBrush="#FF008307" BorderThickness="2" Margin="21,229,1672,815" RenderTransformOrigin="-0.093,0.446" CornerRadius="15">
+                <TextBox TextWrapping="Wrap" Background="Transparent" Foreground="White"  Text="123.valkyrie@example.com" TextChanged="TextBox_TextChanged_1" BorderThickness="0" VerticalAlignment="Center" HorizontalAlignment="Center" Width="194"/>
+            </Border>
+            <TextBlock x:Name="Username_Prompt_Copy" HorizontalAlignment="Left" Margin="22,270,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="White" FontWeight="Bold" FontSize="15" Text="Enter your password here:" Height="19"/>
+            <Border BorderBrush="#FF008307" BorderThickness="2" Margin="22,295,1674,749" RenderTransformOrigin="-0.093,0.446" CornerRadius="15" Width="212">
+                <PasswordBox Background="Transparent" Foreground="White" BorderThickness="0" VerticalAlignment="Center" HorizontalAlignment="Center" Width="194" Password="Bananas123"/>
+            </Border>
+            <Button Content="Forgot your username?" HorizontalAlignment="Left" Margin="253,232,0,0" VerticalAlignment="Top" Background="#00E7E8EC" Foreground="White" FontWeight="Bold"/>
+            <Button Content="Don't have an account? Create one!" HorizontalAlignment="Left" Margin="22,432,0,0" VerticalAlignment="Top" Background="#00E7E8EC" Foreground="White" FontWeight="Bold" Click="Button_Click" IsCancel="True"/>
+            <Button Content="Sign In" HorizontalAlignment="Left" Margin="22,341,0,0" VerticalAlignment="Top" FontSize="26" Background="#FF1B5F0B" BorderBrush="DarkOrange" Foreground="White" FontWeight="Bold" FontFamily="Arial" Padding="5,5,5,5" Width="166"/>
+            <CheckBox Content="Remember Me and Don't Ask Again" HorizontalAlignment="Left" Margin="22,400,0,0" VerticalAlignment="Top" Checked="CheckBox_Checked" FontWeight="Bold" FontFamily="Arial" Foreground="White" ClickMode="Press" IsChecked="False"/>
+            <Button Content="Forgot your password?" HorizontalAlignment="Left" Margin="253,298,0,0" VerticalAlignment="Top" Background="#00E7E8EC" Foreground="White" FontWeight="Bold" Click="Button_Click_1"/>
+        </Grid>
+    </Border>
+</Window>

@@ -11,13 +11,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="VALKYRIE.Core\View\VALKYRIE.ExampleVault.png" />
+    <None Remove="VALKYRIE.Core\View\VALKYRIE.Logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="VALKYRIE.Core\Models\" />
-    <Folder Include="VALKYRIE.Core\View\" />
     <Folder Include="VALKYRIE.Core\ViewModels\" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Konscious.Security.Cryptography.Argon2" Version="1.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="VALKYRIE.Core\View\VALKYRIE.ExampleVault.png" />
+    <Resource Include="VALKYRIE.Core\View\VALKYRIE.Logo.png" />
   </ItemGroup>
 
 </Project>
