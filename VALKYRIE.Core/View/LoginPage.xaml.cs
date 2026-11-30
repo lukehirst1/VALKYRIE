@@ -10,7 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace VALKYRIE.Desktop.VALKYRIE.Core.View
+namespace VALKYRIE.Desktop.Core.View
 {
     /// <summary>
     /// Interaction logic for LoginPage.xaml
