@@ -8,12 +8,13 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using VALKYRIE;
 
-namespace VALKYRIE.Desktop
+/// <summary>
+/// Interaction logic for MainWindow.xaml
+/// </summary>
+namespace VALKYRIE
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()

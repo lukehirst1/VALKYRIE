@@ -1,19 +1,22 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
+using VALKYRIE.Tests;
 
-namespace VALKYRIE.Desktop
+/// <summary>
+/// Interaction logic for App.xaml
+/// </summary>
+/// 
+namespace VALKYRIE
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            ICryptographyServiceTest.TestConsole();
+            var cryptographyTest = new ICryptographyServiceTest();
+            cryptographyTest.TestConsole();
         }
     }
 }

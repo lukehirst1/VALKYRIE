@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <RootNamespace>VALKYRIE</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <SupportedOSPlatformVersion>10.0.26100.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Core\Images\VALKYRIE.ExampleVault.png" />
+    <None Remove="Core\View\VALKYRIE.ExampleVault.png" />
+    <None Remove="Core\View\VALKYRIE.Logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Core\ViewModels\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Konscious.Security.Cryptography.Argon2" Version="1.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Core\Images\VALKYRIE.ExampleVault.png" />
+    <Resource Include="Core\View\VALKYRIE.ExampleVault.png" />
+    <Resource Include="Core\View\VALKYRIE.Logo.png" />
+  </ItemGroup>
+
+</Project>
