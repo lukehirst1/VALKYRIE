@@ -22,8 +22,9 @@
             BorderThickness="4">
         <Grid Margin="20">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MinWidth="360" MaxWidth="540" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="540*" MinWidth="360" MaxWidth="540" />
+                <ColumnDefinition Width="68*" />
+                <ColumnDefinition Width="625*"/>
             </Grid.ColumnDefinitions>
 
             <!-- Left Column: Login / Register Form -->
@@ -53,29 +54,33 @@
                 <Grid Margin="0,0,0,14">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="117.79" />
+                        <ColumnDefinition Width="27.667"/>
+                        <ColumnDefinition Width="39.333"/>
                     </Grid.ColumnDefinitions>
                     <Border Grid.Column="0"
                             BorderBrush="#FF008307"
                             BorderThickness="2"
                             CornerRadius="12"
                             Height="34"
-                            Margin="0,0,10,0">
-                        <TextBox Background="Transparent"
+                            Margin="0,0,10,15">
+                        <TextBox x:Name="usernameBox" Background="Transparent"
                                  Foreground="White"
                                  CaretBrush="White"
                                  BorderThickness="0"
+                                 MaxLength="35"
                                  VerticalAlignment="Center"
                                  Margin="10,0"
                                  TextChanged="OnUsernameChanged" />
                     </Border>
-                    <Button Grid.Column="1"
+                    <Button
                             Content="Forgot your username?"
                             Background="Transparent"
                             BorderThickness="0"
                             Foreground="White"
                             FontWeight="Bold"
-                            VerticalAlignment="Center" />
+                            VerticalAlignment="Top" Margin="319,-1,0,0" Grid.ColumnSpan="4" />
+                    <TextBlock x:Name="invalidUsername" Grid.Column="1" HorizontalAlignment="Left" Margin="10,22,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="Red" Grid.ColumnSpan="3" FontWeight="Bold" Width="227" Height="37" FontSize="11"/>
                 </Grid>
 
                 <TextBlock x:Name="PasswordPrompt"
@@ -96,10 +101,11 @@
                             CornerRadius="12"
                             Height="34"
                             Margin="0,0,10,0">
-                        <PasswordBox Background="Transparent"
+                        <PasswordBox x:Name="passwordBox" Background="Transparent"
                                      Foreground="White"
                                      BorderThickness="0"
                                      VerticalAlignment="Center"
+                                     PasswordChanged="OnPasswordChanged"
                                      Margin="10,0" />
                     </Border>
                     <Button Grid.Column="1"
@@ -108,8 +114,8 @@
                             BorderThickness="0"
                             Foreground="White"
                             FontWeight="Bold"
-                            VerticalAlignment="Center"
-                            Click="OnForgottenPassword" />
+                            VerticalAlignment="Top"
+                            Click="OnForgottenPassword" Margin="10,-6,-10,0" />
                 </Grid>
 
                 <Button Uid="TransitionMainWindow"
@@ -148,10 +154,11 @@
             <Border Grid.Column="1"
                     CornerRadius="16"
                     ClipToBounds="True"
-                    Margin="8">
+                    Margin="8,8,8,8" Grid.ColumnSpan="2">
                 <Image Source="/Core/Images/VALKYRIE.ExampleVault.png"
                        Stretch="Uniform" />
             </Border>
+            <TextBlock x:Name="invalidPassword" HorizontalAlignment="Left" Margin="396,299,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="220" Height="44" FontWeight="Bold" Foreground="Red" Grid.ColumnSpan="3" FontSize="11"/>
         </Grid>
     </Border>
 </Window>
