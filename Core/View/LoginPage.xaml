@@ -24,7 +24,8 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="540*" MinWidth="360" MaxWidth="540" />
                 <ColumnDefinition Width="68*" />
-                <ColumnDefinition Width="625*"/>
+                <ColumnDefinition Width="83*"/>
+                <ColumnDefinition Width="542*"/>
             </Grid.ColumnDefinitions>
 
             <!-- Left Column: Login / Register Form -->
@@ -154,7 +155,7 @@
             <Border Grid.Column="1"
                     CornerRadius="16"
                     ClipToBounds="True"
-                    Margin="8,8,8,8" Grid.ColumnSpan="2">
+                    Margin="8,8,8,8" Grid.ColumnSpan="3">
                 <Image Source="/Core/Images/VALKYRIE.ExampleVault.png"
                        Stretch="Uniform" />
             </Border>
