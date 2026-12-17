@@ -7,81 +7,183 @@
       mc:Ignorable="d"    
       Background="Transparent"
       MouseDown="Window_MouseDown"
-      d:DesignHeight="450" d:DesignWidth="800"
+      MinWidth="760"
+      MinHeight="500"
+      Width="1280"
+      Height="720"
       Title="AccountCreationPage">
     <Border BorderBrush="Black" BorderThickness="1" Background="#FF424242" CornerRadius="12">
-        <Grid Margin="20">
-            <Image Margin="0,0,480,336" Source="/VALKYRIE.Logo.png" Stretch="Fill"/>
-            <TextBlock HorizontalAlignment="Left" Margin="422,0,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="336" Height="154" Foreground="White" RenderTransformOrigin="0.299,0.505"><Run Text="A warm welcome"/><Run Language="en-gb" Text=" to the VALKYRIE application!"/><LineBreak/><Run Language="en-gb" Text="This application combines password manager and password analysis software into one. Please be assured that that all data is stored "/><Run FontWeight="Bold" Language="en-gb" Text="locally on your device" TextDecorations="Underline"/><Run Language="en-gb" Text=" and "/><Run FontWeight="Bold" Language="en-gb" Text="never goes to a cloud storage facility off-site." TextDecorations="Underline"/><LineBreak/><Run FontWeight="Bold" Language="en-gb" TextDecorations="Underline"/><LineBreak/><Run Language="en-gb" Text="You can delete your account at any time through Account Settings &gt; Delete Account. If you agree to these terms, you may create an account with VALKYRIE."/></TextBlock>
-            <TextBlock HorizontalAlignment="Left" Height="40" Margin="10,72,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="301" FontWeight="Bold" Foreground="White" FontSize="26"><Run Language="en-gb" Text="Create an account here!"/></TextBlock>
-            <CheckBox x:Name="agreedCheck" Content="I agree to these terms" HorizontalAlignment="Left" Margin="590,160,0,0" VerticalAlignment="Top" FontSize="14" Checked="OnAgreement" ClickMode="Press" Foreground="White" Width="158"/>
-            <Border Grid.Column="0"
-                BorderBrush="#FF008307"
-                BorderThickness="2"
-                CornerRadius="12"
-                Height="34"
-                Margin="10,152,439,206">
-                <TextBox x:Name="usernameBox" Background="Transparent"
-                    Foreground="White"
-                    CaretBrush="White"
-                    BorderThickness="0"
-                    MaxLength="35"
-                    VerticalAlignment="Center"
-                    Margin="12,0,8,0"
-                    TextChanged="OnUsernameChanged" Height="34" FontSize="20" />
-            </Border>
-            <TextBlock HorizontalAlignment="Left" Height="22" Margin="16,117,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="248" Foreground="White" FontWeight="Bold" FontSize="14" Text="Enter your username here"/>
-            <TextBlock HorizontalAlignment="Left" Height="26" Margin="16,208,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="248" Foreground="White" FontWeight="Bold" FontSize="14" Text="Enter your password here"/>
-            <TextBlock HorizontalAlignment="Left" Height="26" Margin="16,285,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="248" Foreground="White" FontWeight="Bold" FontSize="14" Text="Confirm your password again"/>
-            <TextBlock x:Name="invalidUsername" HorizontalAlignment="Left" Margin="330,159,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="Red" FontWeight="Bold" Width="227" Height="37" FontSize="11"/>
-            <TextBlock x:Name="invalidPassword" HorizontalAlignment="Left" Margin="330,244,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="Red" FontWeight="Bold" Width="227" Height="37" FontSize="11"/>
-            <TextBlock x:Name="notEqualPasswords" HorizontalAlignment="Left" Margin="330,313,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="Red" FontWeight="Bold" Width="227" Height="37" FontSize="11"/>
-            <Button Content="Already have an account?"
-                Background="Transparent"
-                BorderThickness="0"
-                Foreground="White"
-                FontWeight="Bold"
-                Click="OnExistingAccount"
-                IsCancel="True" Margin="228,374,330,-4" FontSize="16" />
-            <TextBlock x:Name="passwordMismatch" HorizontalAlignment="Left" Margin="330,281,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="Red" FontWeight="Bold" Width="227" Height="37" FontSize="11"/>
-            <Border Grid.Column="0"
-                BorderBrush="#FF008307"
-                BorderThickness="2"
-                CornerRadius="12"
-                Height="34"
-                Margin="10,239,385,119" RenderTransformOrigin="0.504,2.442">
-                <PasswordBox x:Name="passwordBox" Background="Transparent"
-                    Foreground="White"
-                    BorderThickness="0"
-                    VerticalAlignment="Center"
-                    PasswordChanged="OnPasswordEntered"
-                    Margin="10,0" />
-            </Border>
-            <Border Grid.Column="0"
-                BorderBrush="#FF008307"
-                BorderThickness="2"
-                CornerRadius="12"
-                Height="34"
-                Margin="10,323,385,35" RenderTransformOrigin="0.504,2.442">
-                <PasswordBox x:Name="passwordConfirmation" Background="Transparent"
-                    Foreground="White"
-                    BorderThickness="0"
-                    VerticalAlignment="Center"
-                    PasswordChanged="OnConfirmPassword"
-                    Margin="10,0" />
-            </Border>
-            <Button Uid="TransitionMainWindow"
-                Click="OnLoginWindow"
-                Content="Sign Up Here"
-                FontSize="16"
-                Background="#FF1B5F0B"
-                BorderBrush="DarkOrange"
-                Foreground="White"
-                FontWeight="Bold"
-                FontFamily="Arial"
-                Padding="22,8"
-                        Margin="33,367,557,-11" />
-            <TextBlock x:Name="agreeTerms" HorizontalAlignment="Left" Margin="515,190,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Foreground="Red" FontWeight="Bold" Width="227" Height="37" FontSize="11"/>
+        <Grid Margin="28, 24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.25*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,36,0">
+                <Image Source="/VALKYRIE.Logo.png" 
+                       Height="68" 
+                       HorizontalAlignment="Left" 
+                       Stretch="Uniform" 
+                       Margin="0,0,0,18"/>
+
+                <TextBlock Text="Create your account here!"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           FontSize="26"
+                           Margin="0,0,0,22"/>
+
+                <!--Username details-->
+                <TextBlock Text="Enter your username here"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="18"
+                           Margin="4,0,0,6"/>
+
+                <Border BorderBrush="#FF008307"
+                        BorderThickness="2"
+                        CornerRadius="12"
+                        Height="42">
+                    <TextBox x:Name="usernameBox"
+                               Background="Transparent"
+                               Foreground="White"
+                               CaretBrush="White"
+                               BorderThickness="0"
+                               MaxLength="30"
+                               FontSize="18"
+                               VerticalContentAlignment="Center"
+                               Padding="12,0"
+                               TextChanged="OnUsernameChanged"/>
+                </Border>
+                <TextBlock x:Name="invalidUsername"
+                           Foreground="#FFFF6B6B"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed"
+                           Margin="4,4,0,12"/>
+                <!--Password details-->
+                <TextBlock Text="Enter your password here"
+                       Foreground="White"
+                       FontWeight="Bold"
+                       FontSize="18"
+                       Margin="4,12,0,6"/>
+                <Border BorderBrush="#FF008307"
+                        BorderThickness="2"
+                        CornerRadius="12"
+                        Height="42">
+                    <PasswordBox x:Name="passwordBox"
+                                   Background="Transparent"
+                                   Foreground="White"
+                                   BorderThickness="0"
+                                   MaxLength="128"
+                                   FontSize="18"
+                                   VerticalContentAlignment="Center"
+                                   Padding="12,0"
+                                   PasswordChanged="OnPasswordEntered"/>
+                </Border>
+                <TextBlock x:Name="invalidPassword"
+                           Foreground="#FFFF6B6B"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed"
+                           Margin="4,4,0,12"/>
+
+                <!---Confirm password details-->
+                <TextBlock Text="Confirm your password again"
+                           Foreground="White"
+                           FontWeight="Bold"
+                           FontSize="18"
+                           Margin="4,12,0,6"/>
+                <Border BorderBrush="#FF008307"
+                        BorderThickness="2"
+                        CornerRadius="12"
+                        Height="42">
+                    <PasswordBox x:Name="passwordConfirmation"
+                                   Background="Transparent"
+                                   Foreground="White"
+                                   BorderThickness="0"
+                                   MaxLength="128"
+                                   FontSize="18"
+                                   VerticalContentAlignment="Center"
+                                   Padding="12,0"
+                                   PasswordChanged="OnConfirmPassword"/>
+                </Border>
+                <TextBlock x:Name="notEqualPasswords"
+                           Foreground="#FFFF6B6B"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed"
+                           Margin="4,0,0,4" />
+                <TextBlock x:Name="passwordMismatch"
+                           Foreground="#FFFF6B6B"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed"
+                           Margin="4,0,0,12"/>
+
+                <!--Buttons-->
+                <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                    <Button Uid="TransitionMainWindow"
+                            Click="OnLoginWindow"
+                            Content="Sign Up Here"
+                            FontSize="16"
+                            Background="#FF1B5F0B"
+                            BorderBrush="DarkOrange"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            FontFamily="Arial"
+                            Padding="28,12"
+                            MinWidth="190"/>
+
+                    <Button Content="Already have an account?"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Click="OnExistingAccount"
+                            IsCancel="True"
+                            FontSize="18"
+                            Margin="28,0,0,0"
+                            VerticalAlignment="Center"
+                            Cursor="Hand" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="16,12,0,0">
+                <TextBlock TextWrapping="Wrap"
+                           Foreground="White"
+                           FontSize="14"
+                           LineHeight="22">
+                    <Run Text="A warm welcome to the VALKRYIE application!" />
+                    <LineBreak />
+                    <Run Text="This application combines password manager and password analysis software into one. Please be assured that all data is stored " />
+                    <Run FontWeight="Bold" Text="locally on your device" TextDecorations="Underline"/>
+                    <Run Text=" and " />
+                    <Run FontWeight="Bold" Text="never goes to a cloud storage facility off-site." TextDecorations="Underline"/>
+                    <LineBreak /><LineBreak />
+                    <Run Text="You can delete your account at any time through Account Settings &gt; Delete Account. If you agree to these terms, you may create a account with VALKRYIE."/>
+                </TextBlock>
+
+                <CheckBox x:Name="agreedCheck"
+                          Content="I agree to these terms"
+                          FontSize="14"
+                          Checked="OnAgreement"
+                          ClickMode="Press"
+                          Foreground="White"
+                          Margin="0,20,0,0"/>
+
+                <TextBlock x:Name="agreeTerms"
+                           Foreground="#FFFF6B6B"
+                           FontWeight="Bold"
+                           FontSize="13"
+                           TextWrapping="Wrap"
+                           Visibility="Collapsed"
+                           Margin="4,0,0,12"/>
+
+            </StackPanel>
         </Grid>
     </Border>
 </Window>

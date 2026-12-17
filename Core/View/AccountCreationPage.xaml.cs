@@ -106,7 +106,16 @@ namespace Core.View
                 return; // Not the right box.
             }
 
-            checkBox.IsChecked = true;
+            if (agreedCheck.IsChecked != true)
+            {
+                agreedTerms = false;
+                agreeTerms.Text = "To create an account with VALKYRIE, you must agree to the terms of the application.";
+                agreeTerms.Visibility = Visibility.Visible;
+                return;
+            }
+
+            agreedTerms = true;
+            agreeTerms.Visibility = Visibility.Collapsed;
         }
 
         public void OnPasswordEntered(object sender, RoutedEventArgs REA)
@@ -171,11 +180,6 @@ namespace Core.View
             passwordMismatch.Visibility = Visibility.Collapsed;
         }
 
-        private void agreeChecked(object sender, RoutedEventArgs e)
-        {
-
-        }
-
         private void OnExistingAccount(object sender, RoutedEventArgs REA)
         {
             if (sender is not Button accountVerified)
@@ -229,6 +233,7 @@ namespace Core.View
             invalidUsername.Visibility = Visibility.Collapsed;
             invalidPassword.Visibility = Visibility.Collapsed;
             passwordMismatch.Visibility = Visibility.Collapsed;
+            agreeTerms.Visibility = Visibility.Collapsed;
             LoginPage login = new LoginPage();
             login.Show();
             Close();
